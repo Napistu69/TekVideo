@@ -80,11 +80,13 @@ jobs:
       - name: Gate again on the exact DLL being shipped
         run: python scripts/check_libmpv.py vendor/libmpv/bin/libmpv-2.dll
       - name: Tests (with the real libmpv)
+        timeout-minutes: 15
         env:
           QT_QPA_PLATFORM: offscreen
+          PYTHONUNBUFFERED: "1"
           TEKVIDEO_LIBMPV: ${{ github.workspace }}\vendor\libmpv\bin\libmpv-2.dll
           TEKVIDEO_LGPL_LIBMPV: ${{ github.workspace }}\vendor\libmpv\bin\libmpv-2.dll
-        run: python -m pytest -q
+        run: python -m pytest -v -rA --timeout=120 --timeout-method=thread
       - name: Version must match the tag
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
