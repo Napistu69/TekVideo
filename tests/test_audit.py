@@ -91,3 +91,10 @@ def test_release_gate_passes_on_lgpl_build():
     out = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "check_libmpv.py"), lib],
                          capture_output=True, text=True, timeout=120)
     assert out.returncode == 0, out.stdout + out.stderr
+
+
+def test_release_gate_refuses_a_missing_dll_instead_of_using_another(tmp_path):
+    out = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "check_libmpv.py"),
+                          str(tmp_path / "vendor" / "libmpv-2.dll")], capture_output=True, text=True, timeout=120)
+    assert out.returncode != 0
+    assert "no file at" in out.stdout + out.stderr

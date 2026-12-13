@@ -52,11 +52,18 @@ def _ffmpeg_libs(libmpv_path: str) -> dict[str, str]:
 
 def check(libmpv_path: str) -> dict:
     from tekvideo.engine import mpv_ctypes as mc
+    res: dict = {"libmpv": libmpv_path, "problems": []}
+    if not os.path.isfile(libmpv_path):
+        res["problems"].append(f"no file at {libmpv_path}")      # never fall back to some other libmpv
+        return res
+    libmpv_path = os.path.abspath(libmpv_path)
     os.environ["TEKVIDEO_LIBMPV"] = libmpv_path
     lib = mc.load_library(force=True)
-    res: dict = {"libmpv": libmpv_path, "problems": []}
     if lib is None:
         res["problems"].append(f"libmpv could not be loaded: {mc.load_errors()}")
+        return res
+    if os.path.normcase(os.path.abspath(mc.library_path())) != os.path.normcase(libmpv_path):
+        res["problems"].append(f"loaded {mc.library_path()} instead of {libmpv_path}")
         return res
     info = mc.build_info(lib)
     res["mpv"] = {k: info.get(k) for k in ("version", "license", "features", "gpl_markers", "network_features",
