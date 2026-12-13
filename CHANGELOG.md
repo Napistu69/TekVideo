@@ -17,6 +17,7 @@ First version.
 - Settings and messages open cleanly over a playing video (the video window steps aside), toasts stay visible over
   the picture, and Esc closes Settings or a message before it leaves full screen.
 
-Known limits in 0.1.0:
-- Opening a second file from outside (Open with, or a second launch) starts a second TekVideo window; there is no
-  hand-over to the window that is already open.
+- One window: when TekVideo is already open, a file or folder opened from Explorer, "Open with" or a second launch
+  plays in the running window, which comes to the front, and the second launch exits. Folders and several files are
+  handed over too. Settings, Playback, "Open files in the running window" turns this off (on by default).
+  --diagnose, --version and portable mode are never held up, and portable and installed copies keep separate windows.

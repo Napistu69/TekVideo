@@ -56,6 +56,10 @@ def sections(win) -> list[Section]:
                                                                 win.update_setting(auto_resume=on))),
             SettingRow("Resume only between", "Very early or nearly finished files start from the beginning.",
                        _resume_range(win, mins, maxs)),
+            SettingRow("Open files in the running window", "When TekVideo is already open, a file opened from Explorer, "
+                       "\"Open with\" or the command line plays in that window and brings it to the front. Off: every "
+                       "launch opens its own window.", _switch(s.single_instance, "Open files in the running window",
+                                                               lambda on: win.update_setting(single_instance=on))),
             SettingRow("History", "", _buttons(("Clear history", win.clear_history))), win.w_history,
         ])
 

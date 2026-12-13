@@ -31,6 +31,7 @@ class Settings:
     drawer_open: bool = True
     last_dir: str = ""
     window_zoomed: bool = False
+    single_instance: bool = True      # open files in the running window
     path: str = ""
 
     @classmethod

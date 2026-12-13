@@ -120,9 +120,19 @@ def main(argv: list[str] | None = None) -> int:
     install_wheel_router()
     from .window import PlayerWindow
     settings = Settings.load()
+    targets = [os.path.abspath(a) for a in argv if not a.startswith("--") and os.path.exists(a)]
+    from .single_instance import InstanceServer, server_name, send_to_running
+    name = server_name()
+    if settings.single_instance and send_to_running(name, targets):
+        return 0                                   # handed over to the running window
+    server = InstanceServer(name)
+    if not server.listen() and settings.single_instance and send_to_running(name, targets):
+        return 0                                   # another launch won the race and is listening now
     win = PlayerWindow(settings)
+    server.received.connect(win.open_from_other_instance)
+    win.instance_server = server
+    app.aboutToQuit.connect(server.close)
     win.showMaximized() if settings.window_zoomed else win.show()
-    targets = [a for a in argv if not a.startswith("--") and os.path.exists(a)]
     if targets:
         from PySide6.QtCore import QTimer
         QTimer.singleShot(50, lambda: win.handle_drop(targets) if len(targets) > 1 else win.open_any(targets[0]))

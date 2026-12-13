@@ -19,11 +19,19 @@ def py_files():
 
 NET = re.compile(r"^\s*(import|from)\s+(socket|ssl|urllib|http|requests|httpx|aiohttp|ftplib|smtplib|websocket|"
                  r"PySide6\.QtNetwork|PySide6\.QtWebEngine\w*|PySide6\.QtWebSockets)\b", re.M)
+# QtNetwork also holds QLocalServer/QLocalSocket: named pipes and Unix sockets between programs on this computer,
+# never a network connection. Only this one file may import QtNetwork, and only those two names.
+LOCAL_IPC = re.compile(r"^from PySide6\.QtNetwork import QLocalServer, QLocalSocket$", re.M)
 
 
 def test_no_network_code_in_tekvideo():
     hits = [p for p in py_files() if NET.search(open(p, encoding="utf-8").read())]
-    assert not hits, hits
+    assert [os.path.basename(p) for p in hits] in ([], ["single_instance.py"]), hits
+    for p in hits:
+        t = open(p, encoding="utf-8").read()
+        assert LOCAL_IPC.search(t), p
+        for banned in ("QTcpSocket", "QTcpServer", "QUdpSocket", "QHostAddress", "QNetworkProxy", "QSslSocket"):
+            assert banned not in t, (p, banned)
     for p in py_files():
         t = open(p, encoding="utf-8").read()
         assert "QNetworkAccessManager" not in t and "QWebEngine" not in t, p

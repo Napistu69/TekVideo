@@ -51,5 +51,11 @@ them for your own builds. See THIRD_PARTY_NOTICES.md.
 
 ## Known limits (0.1.0)
 
-- Starting TekVideo a second time (or "Open with" while it is already open) opens a second window. There is no hand-over to the first one yet.
 - Drag-and-drop of files onto the window is supported but has only been tested on Linux/offscreen.
+
+## One window
+
+If TekVideo is already open and you open a file or folder from Explorer, "Open with", or the command line, it plays in
+the window that is already open and that window comes to the front. Turn this off in Settings, Playback,
+"Open files in the running window", to get a separate window for every launch. The installed copy and a portable copy
+each keep their own window.

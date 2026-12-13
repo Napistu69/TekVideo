@@ -4,6 +4,8 @@ All app state lives here, never only in widgets, because a look change rebuilds 
 is the one exception: it is kept alive across rebuilds so libmpv never loses its window."""
 from __future__ import annotations
 
+import json
+
 import os
 import sys
 import time
@@ -248,6 +250,25 @@ class PlayerWindow(GlassShell):
         if os.path.isfile(path):
             return self.open_file(path)
         return False
+
+    def open_from_other_instance(self, targets: list[str]) -> None:
+        """A second launch handed its files over: play them here and come to the front."""
+        from .single_instance import bring_to_front
+        targets = [t for t in targets if os.path.exists(t)]
+        if targets:
+            if self._settings_open:
+                self.settings_panel.close_panel()
+            if self.current_page != "player":
+                self.navigate("player")
+            self.handle_drop(targets) if len(targets) > 1 else self.open_any(targets[0])
+        bring_to_front(self)
+        marker = os.environ.get("TEKVIDEO_TEST_MARKER")     # tests only: records what was handed over
+        if marker:
+            try:
+                with open(marker, "a", encoding="utf-8") as fh:
+                    fh.write(json.dumps(targets) + "\n")
+            except OSError:
+                pass
 
     def open_file(self, path: str) -> bool:
         self.playlist = Playlist.for_file(path, shuffle=self.settings.shuffle, repeat=self.settings.repeat,
