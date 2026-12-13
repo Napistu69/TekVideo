@@ -105,5 +105,6 @@ def test_test_media_is_in_the_repository():
     import shutil
     if shutil.which("git") is None or not os.path.isdir(os.path.join(ROOT, ".git")):
         pytest.skip("not a git checkout")
-    out = subprocess.run(["git", "check-ignore", "-q", "tests/data/sample.mkv", "tests/data/sample.mp4"], cwd=ROOT)
-    assert out.returncode == 1, "tests/data is ignored by .gitignore"
+    for f in ("tests/data/sample.mkv", "tests/data/sample.mp4"):
+        out = subprocess.run(["git", "check-ignore", "--no-index", "-q", f], cwd=ROOT)
+        assert out.returncode == 1, f"{f} is ignored by .gitignore"
