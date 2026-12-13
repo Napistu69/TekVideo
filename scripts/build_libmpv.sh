@@ -43,7 +43,7 @@ FF_COMMON=(
 # Deliberately NOT passed (each would make the build GPL or nonfree): --enable-gpl --enable-nonfree
 # --enable-libx264 --enable-libx265 --enable-librubberband --enable-libvidstab --enable-libxvid --enable-frei0r
 if [ "$OS" = windows ]; then
-  FF_PLATFORM=(--enable-d3d11va --enable-d3d12va --enable-dxva2 --enable-w32threads --enable-ffnvcodec --enable-nvdec)
+  FF_PLATFORM=(--enable-d3d11va --enable-d3d12va --enable-dxva2 --enable-w32threads)
 else
   FF_PLATFORM=(--enable-pthreads --enable-vaapi)
 fi
