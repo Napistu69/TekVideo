@@ -1,14 +1,15 @@
 .venv/
 venv*/
-dist/
-build/
-release/
-vendor/
-lib/
+/dist/
+/build/
+/release/
+/vendor/
+/lib/
 __pycache__/
 *.pyc
 *.egg-info/
 .pytest_cache/
-data/
+# portable-mode data folder next to the program (tests/data must stay tracked)
+/data/
 diagnose.json
 smoke-*.png

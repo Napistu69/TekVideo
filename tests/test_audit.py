@@ -98,3 +98,12 @@ def test_release_gate_refuses_a_missing_dll_instead_of_using_another(tmp_path):
                           str(tmp_path / "vendor" / "libmpv-2.dll")], capture_output=True, text=True, timeout=120)
     assert out.returncode != 0
     assert "no file at" in out.stdout + out.stderr
+
+
+def test_test_media_is_in_the_repository():
+    """CI only has what git tracks: an ignore rule once hid tests/data and every media test broke there."""
+    import shutil
+    if shutil.which("git") is None or not os.path.isdir(os.path.join(ROOT, ".git")):
+        pytest.skip("not a git checkout")
+    out = subprocess.run(["git", "check-ignore", "-q", "tests/data/sample.mkv", "tests/data/sample.mp4"], cwd=ROOT)
+    assert out.returncode == 1, "tests/data is ignored by .gitignore"
