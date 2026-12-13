@@ -48,3 +48,8 @@ python -m pytest
 ## About the LGPL parts
 libmpv, FFmpeg, libplacebo and Qt are LGPL libraries kept as separate files next to TekVideo.exe, so you can swap
 them for your own builds. See THIRD_PARTY_NOTICES.md.
+
+## Known limits (0.1.0)
+
+- Starting TekVideo a second time (or "Open with" while it is already open) opens a second window. There is no hand-over to the first one yet.
+- Drag-and-drop of files onto the window is supported but has only been tested on Linux/offscreen.

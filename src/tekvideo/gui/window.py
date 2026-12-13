@@ -81,6 +81,7 @@ class PlayerWindow(GlassShell):
         self.surface.wheel_steps.connect(lambda n: self.set_volume(self.settings.volume + 5 * n))
         self.surface.mouse_moved.connect(self.poke_chrome)
         self.surface.files_hint_clicked.connect(self.open_file_dialog)
+        self.overlays_changed.connect(self._sync_overlays)
         self.hide_timer = QTimer(self)
         self.hide_timer.setSingleShot(True)
         self.hide_timer.setInterval(CHROME_HIDE_MS)
@@ -629,6 +630,18 @@ class PlayerWindow(GlassShell):
         self.page and self.page.refresh_drawer()
 
     # ---- full screen -----------------------------------------------------------------------------------------
+    def _sync_overlays(self):
+        """Keep the libmpv window (a native window, always on top of Qt widgets) from covering our overlays."""
+        self.surface.set_covered(self._settings_open or self.message is not None)
+        toast = self.toast
+        self.surface.set_cutouts([toast.geometry()] if toast is not None and toast.isVisible() else [])
+
+    def on_escape(self):
+        """Esc: close the top overlay first, leave full screen only when nothing is open. (A window-wide shortcut
+        runs before any widget sees the key, so the overlays can't rely on their own keyPressEvent.)"""
+        if not self.close_overlay():
+            self.exit_fullscreen()
+
     def is_fullscreen(self) -> bool:
         return self._fs
 
@@ -693,7 +706,7 @@ class PlayerWindow(GlassShell):
                 s.activated.connect(fn)
         sc("Space", self.toggle_play)
         sc(["F", "F11"], self.toggle_fullscreen)
-        sc("Escape", self.exit_fullscreen)
+        sc("Escape", self.on_escape)
         sc("Ctrl+O", self.open_file_dialog)
         sc("Ctrl+Shift+O", self.open_folder_dialog)
         sc("PgUp", lambda: self.chapter_step(-1))

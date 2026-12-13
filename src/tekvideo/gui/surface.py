@@ -5,8 +5,8 @@ It also draws the empty-state hint, Qt-engine subtitles, and turns double-click 
 The surface outlives theme rebuilds so mpv keeps its window (see PlayerWindow._teardown)."""
 from __future__ import annotations
 
-from PySide6.QtCore import QRectF, Qt, Signal
-from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen
+from PySide6.QtCore import QRect, QRectF, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen, QRegion
 from PySide6.QtWidgets import QSizePolicy, QWidget
 
 from .theme.icons import draw_icon
@@ -42,6 +42,9 @@ class VideoSurface(QWidget):
         self.setMinimumSize(320, 180)
         self.native = NativeHost(self)
         self.native.hide()
+        self._want_native = False       # the engine draws into the native window
+        self._covered = False           # Settings or a message is open: the native window must not draw over it
+        self._cutouts: list[QRect] = []     # window-coordinate rects (toasts) the native window must leave free
         self.image_source = None        # callable -> QImage | None
         self.sub_text = ""
         self.sub_scale = 1.0
@@ -53,12 +56,47 @@ class VideoSurface(QWidget):
         return int(self.native.winId())
 
     def use_native(self, on: bool) -> None:
-        self.native.setVisible(on)
+        self._want_native = on
+        self._apply_native()
+
+    def set_covered(self, covered: bool) -> None:
+        """A native window always paints above Qt widgets, so while Settings or a message is open the video window
+        steps aside (the engine keeps playing; the picture returns when the overlay closes)."""
+        if covered != self._covered:
+            self._covered = covered
+            self._apply_native()
+
+    def set_cutouts(self, rects) -> None:
+        """Small overlays (toasts) stay visible over the picture: their area is cut out of the native window."""
+        rects = [QRect(r) for r in rects]
+        if rects != self._cutouts:
+            self._cutouts = rects
+            self._apply_mask()
+
+    def _apply_native(self) -> None:
+        self.native.setVisible(self._want_native and not self._covered)
         self.native.setGeometry(self.rect())
+        self._apply_mask()
+
+    def _apply_mask(self) -> None:
+        if not self._cutouts:
+            if not self.native.mask().isEmpty():
+                self.native.clearMask()
+            return
+        region = QRegion(self.native.rect())
+        for r in self._cutouts:
+            top_left = self.mapFrom(self.window(), r.topLeft())
+            region = region.subtracted(QRegion(QRect(top_left, r.size())))
+        self.native.setMask(region)
 
     def resizeEvent(self, e):
         self.native.setGeometry(self.rect())
+        self._apply_mask()
         super().resizeEvent(e)
+
+    def moveEvent(self, e):
+        self._apply_mask()
+        super().moveEvent(e)
 
     def set_sub_text(self, text: str, scale: float = 1.0):
         self.sub_text, self.sub_scale = text, scale

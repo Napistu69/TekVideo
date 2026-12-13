@@ -14,3 +14,9 @@ First version.
   with auto-hiding controls, Settings and About.
 - `tekvideo --diagnose` and `--version`; portable mode (`portable.flag` or `--portable`).
 - 100 % offline: no network code, no telemetry, no update checks.
+- Settings and messages open cleanly over a playing video (the video window steps aside), toasts stay visible over
+  the picture, and Esc closes Settings or a message before it leaves full screen.
+
+Known limits in 0.1.0:
+- Opening a second file from outside (Open with, or a second launch) starts a second TekVideo window; there is no
+  hand-over to the window that is already open.

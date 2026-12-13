@@ -109,8 +109,12 @@ def test_backend_seek_frame_step_speed_ab_screenshot(qapp, mpvb, media, tmp_path
     _open(qapp, mpvb, media / "sample.mkv")
     mpvb.seek(5.0)
     assert pump(qapp, 8, until=lambda: abs(mpvb.position - 5.0) < 0.05)
-    mpvb.frame_step(True)
-    assert pump(qapp, 8, until=lambda: mpvb.position > 5.03)
+    pump(qapp, 0.4)                                           # let the seek's picture land; a frame-step during the seek is dropped by mpv
+    for _ in range(3):
+        mpvb.frame_step(True)
+        if pump(qapp, 3, until=lambda: mpvb.position > 5.03):
+            break
+    assert mpvb.position > 5.03
     after = mpvb.position
     mpvb.frame_step(False)
     assert pump(qapp, 8, until=lambda: mpvb.position < after - 0.03)

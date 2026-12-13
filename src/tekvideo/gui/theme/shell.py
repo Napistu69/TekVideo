@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Callable
 
-from PySide6.QtCore import QEvent, QObject, QPoint, QRectF, Qt, QTimer
+from PySide6.QtCore import QEvent, QObject, QPoint, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QGuiApplication, QKeySequence, QPainter, QPainterPath, QPen, QShortcut
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QStackedWidget, QVBoxLayout, QWidget
 
@@ -287,6 +287,8 @@ class Toast(GlassPanel):
 class GlassShell(QWidget):
     """Base window. Subclass and override the four hooks below."""
 
+    overlays_changed = Signal()      # Settings, a message or a toast appeared, moved or went away
+
     def __init__(self, app_name: str, version: str, glyph: str = "grid", start_page: str | None = None,
                  defer_build: bool = False, logo_path=None, split_prefix: str = ""):
         """defer_build=True: the subclass sets up its own state first, then calls self.build()."""
@@ -488,10 +490,22 @@ class GlassShell(QWidget):
         if SETTINGS in self.sidebar.buttons:
             self.sidebar.buttons[SETTINGS].setChecked(True)
         self.settings_panel.setFocus()
+        self.overlays_changed.emit()
 
     def _settings_closed(self):
         self._settings_open = False
         self.sidebar.check(self._page_key)
+        self.overlays_changed.emit()
+
+    def close_overlay(self) -> bool:
+        """Close the top-most overlay (message first, then Settings). True if there was one."""
+        if self.message is not None:
+            self.message.dismiss()
+            return True
+        if self._settings_open:
+            self.settings_panel.close_panel()
+            return True
+        return False
 
     def set_badge(self, key: str, text: str):
         b = self.sidebar.buttons.get(key)
@@ -517,6 +531,7 @@ class GlassShell(QWidget):
             self.toast.hide()
             self.toast.deleteLater()
             self.toast = None
+            self.overlays_changed.emit()
 
     def _place_toast(self):
         if self.toast is None:
@@ -526,6 +541,7 @@ class GlassShell(QWidget):
         self.toast.move(self.width() - self.toast.width() - round(28 * k),
                         self.height() - self.toast.height() - round(28 * k))
         self.toast.raise_()
+        self.overlays_changed.emit()
 
     # ---- in-window message box -------------------------------------------------------
     def show_message(self, title: str, body: str, buttons=None, rich: bool = False, on_dismiss=None) -> MessageOverlay:
@@ -540,6 +556,7 @@ class GlassShell(QWidget):
         self.message.show()
         self.message.raise_()
         self.message.setFocus()
+        self.overlays_changed.emit()
         return self.message
 
     def _overlay_rect(self):
@@ -552,6 +569,7 @@ class GlassShell(QWidget):
             self.message.hide()
             self.message.deleteLater()
             self.message = None
+            self.overlays_changed.emit()
 
     # ---- backdrop -----------------------------------------------------------------
     def ensure_backdrop(self):
