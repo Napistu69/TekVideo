@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tekvideo"
+version = "0.1.0"
+description = "TekVideo: a fast, 100% offline video player (libmpv LGPL engine + Qt Multimedia fallback)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "TekTribe / Napištu" }]
+# Only LGPL-3.0 Qt for Python, used as unmodified shared libraries. libmpv is loaded at run time by our own MIT
+# ctypes wrapper (never python-mpv). Nothing else.
+dependencies = ["PySide6-Essentials==6.12.1", "PySide6-Addons==6.12.1"]
+
+[project.urls]
+Homepage = "https://github.com/Napistu69/TekVideo"
+Site = "https://overseer.ae"
+
+[project.scripts]
+tekvideo-cli = "tekvideo.entry:main"
+
+[project.gui-scripts]
+tekvideo = "tekvideo.entry:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["mpv: needs a libmpv on this machine (skipped when none is found)"]

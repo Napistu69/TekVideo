@@ -1,0 +1,10 @@
+TekVideo
+Copyright (c) 2026 TekTribe / Napištu. Licensed under the MIT License (see LICENSE).
+https://github.com/Napistu69/TekVideo  ·  https://overseer.ae
+
+TekVideo's own code is MIT. It uses these separately licensed libraries, shipped as separate, replaceable files
+and loaded at run time (never linked statically):
+  * libmpv (LGPL-2.1+ build, -Dgpl=false), with FFmpeg (LGPL build, network disabled) and libplacebo (LGPL-2.1+)
+  * Qt 6 / Qt for Python (PySide6, shiboken6), LGPL-3.0
+See THIRD_PARTY_NOTICES.md for licences, source links and how to replace them.
+TekVideo contains no network code and no telemetry.

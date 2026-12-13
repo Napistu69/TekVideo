@@ -1,0 +1,5 @@
+# Runtime. Qt for Python (LGPL-3.0, used as unmodified, dynamically linked libraries) draws the window and is the
+# fallback player (Qt Multimedia lives in the Addons wheel; only LGPL Qt modules are bundled, see the spec).
+PySide6-Essentials==6.12.1
+PySide6-Addons==6.12.1
+# Nothing else. libmpv (LGPL build) is a separate DLL loaded at run time: scripts/build_libmpv.sh
