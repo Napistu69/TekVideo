@@ -83,6 +83,7 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
           TEKVIDEO_LIBMPV: ${{ github.workspace }}\vendor\libmpv\bin\libmpv-2.dll
+          TEKVIDEO_LGPL_LIBMPV: ${{ github.workspace }}\vendor\libmpv\bin\libmpv-2.dll
         run: python -m pytest -q
       - name: Version must match the tag
         if: startsWith(github.ref, 'refs/tags/v')
