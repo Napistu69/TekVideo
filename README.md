@@ -10,9 +10,9 @@ no tracking, no update pings. MIT licence.
 ![TekVideo in the Jungle theme](docs/screenshots/tekvideo-jungle-player.png)
 
 ## Install (Windows)
-- **Installer:** run `TekVideo-0.1.0-win64-setup.exe`. No admin rights needed. Tick "Open with" if you want
+- **Installer:** run `TekVideo-0.1.1-win64-setup.exe`. No admin rights needed. Tick "Open with" if you want
   TekVideo in the right-click *Open with* menu. Newer installers update in place and keep your shortcuts.
-- **Portable:** unzip `TekVideo-0.1.0-win64-portable.zip` anywhere (a USB stick works). It contains a
+- **Portable:** unzip `TekVideo-0.1.1-win64-portable.zip` anywhere (a USB stick works). It contains a
   `portable.flag` file, so settings and history stay in its `data` folder.
 
 ## Use
@@ -54,7 +54,7 @@ python -m pytest
 libmpv, FFmpeg, libplacebo and Qt are LGPL libraries kept as separate files next to TekVideo.exe, so you can swap
 them for your own builds. See THIRD_PARTY_NOTICES.md.
 
-## Known limits (0.1.0)
+## Known limits (0.1.1)
 
 - Drag-and-drop of files onto the window is supported but has only been tested on Linux/offscreen.
 

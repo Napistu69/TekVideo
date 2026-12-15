@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tekvideo"
-version = "0.1.0"
+version = "0.1.1"
 description = "TekVideo: a fast, 100% offline video player (libmpv LGPL engine + Qt Multimedia fallback)"
 readme = "README.md"
 license = "MIT"

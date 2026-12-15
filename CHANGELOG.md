@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 - 2026-12-15
+- Jungle theme accent changed to #55FF00 (was #005500); other Jungle colours unchanged.
+- README shows screenshots of the app.
+
 ## 0.1.0 - 2026-12-13
 First version.
 - Plays almost any video or audio file with libmpv (LGPL build) and hardware decoding (D3D11 on Windows,
