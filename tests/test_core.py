@@ -212,7 +212,7 @@ def test_themes_ember_default_and_jungle(tmp_path):
     assert DEFAULT_THEME == "ember" and THEMES["ember"].label == "Ember"
     assert not any(t.label == "TekTribe Ember" for t in THEMES.values())
     j = THEMES["jungle"]
-    assert (j.text, j.accent, j.base_top, j.action) == ("#FFFFFF", "#005500", "#00AA00", "#00FF7F")
+    assert (j.text, j.accent, j.base_top, j.action) == ("#FFFFFF", "#55FF00", "#00AA00", "#00FF7F")
     e = THEMES["ember"]
     assert (e.action, e.danger) == ("#D9A441", "#E5573B")       # "Tek" gold + "Video" ember
     a = Appearance(theme="jungle", custom_accent="#123400")
