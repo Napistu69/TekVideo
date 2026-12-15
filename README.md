@@ -4,6 +4,11 @@ A fast video player for the Tribe. It plays almost anything, with styled subtitl
 A-B loop, frame stepping, speed with natural pitch, resume and folder playlists. **100 % offline**: no account,
 no tracking, no update pings. MIT licence.
 
+
+![TekVideo playing a video in the Ember theme](docs/screenshots/tekvideo-ember-player.png)
+
+![TekVideo in the Jungle theme](docs/screenshots/tekvideo-jungle-player.png)
+
 ## Install (Windows)
 - **Installer:** run `TekVideo-0.1.0-win64-setup.exe`. No admin rights needed. Tick "Open with" if you want
   TekVideo in the right-click *Open with* menu. Newer installers update in place and keep your shortcuts.

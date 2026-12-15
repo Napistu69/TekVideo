@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 - unreleased
+## 0.1.0 - 2026-12-13
 First version.
 - Plays almost any video or audio file with libmpv (LGPL build) and hardware decoding (D3D11 on Windows,
   automatic software fallback). Qt Multimedia fallback when libmpv is missing.
