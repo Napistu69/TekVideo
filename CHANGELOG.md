@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 - 2026-12-24
+- Settings → Appearance: clicking a built-in theme preset now clears saved custom colour overrides so the chosen theme takes effect immediately.
+- CI: upgraded GitHub Actions workflow steps off deprecated Node.js 20 majors.
+
 ## 0.1.1 - 2026-12-15
 - Jungle theme accent changed to #55FF00 (was #005500); other Jungle colours unchanged.
 - README shows screenshots of the app.

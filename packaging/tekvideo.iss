@@ -1,8 +1,8 @@
 ; Inno Setup script for TekVideo. Per-user install: no admin rights, everything under HKCU, clean uninstall,
 ; newer versions install over older ones in place (same AppId), so Start-menu and desktop shortcuts keep working.
-;   iscc /DAppVersion=0.1.1 packaging\tekvideo.iss
+;   iscc /DAppVersion=0.1.2 packaging\tekvideo.iss
 #ifndef AppVersion
-  #define AppVersion "0.1.1"
+  #define AppVersion "0.1.2"
 #endif
 #define AppName "TekVideo"
 #define AppExe "TekVideo.exe"
